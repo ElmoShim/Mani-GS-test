@@ -36,6 +36,7 @@ We introduce a Gaussian-Mesh binding strategy with self-adaption for 3DGS manipu
 
 ![Alt text](assets/teaser.gif)
 ## 📣 News
+- [25-9-22] Elmo forked 
 - [24-6-30] 🔥 Training and inference Code is released.
 - [24-5-29] 🔥 Mani-GS is released on [arXiv](https://arxiv.org/abs/2405.17811).
 
@@ -53,6 +54,7 @@ We introduce a Gaussian-Mesh binding strategy with self-adaption for 3DGS manipu
 
 
 ## 🛠️ Installation
+CUDA 12.4 `CUDA_HOME` should be set before install dependencies
 #### Clone this repo
 ```shell
 https://github.com/gaoxiangjun/Mani-GS.git
@@ -66,18 +68,15 @@ cd simple-knn
 uv run setup.py install
 
 # install nvdiffrast=0.3.1
-cd submodules
+cd ../
 git clone https://github.com/NVlabs/nvdiffrast
 cd nvdiffrast
 uv run setup.py install
 
-# install knn-cuda
-git clone https://github.com/unlimblue/KNN_CUDA.git
-cd KNN_CUDA
-make && make install
-
-# install relightable 3D Gaussian
-pip install ./r3dg-rasterization
+# install relightable 3D Gaussian - GLM needed
+cd../../r3dg-rasterization
+git clone https://github.com/g-truc/glm.git
+uv run setup.py install
 ```
 
 ## 📦 Data preparation
