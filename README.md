@@ -59,23 +59,17 @@ https://github.com/gaoxiangjun/Mani-GS.git
 ```
 #### Install dependencies
 ```shell
-# install environment
-conda env create --file environment.yml
-conda activate mani-gs
+uv sync
 
-# install pytorch=1.12.1 and others
-conda install pytorch==1.12.1 torchvision==0.13.1 torchaudio==0.12.1 cudatoolkit=11.6 -c pytorch -c conda-forge
-pip install torch_scatter==2.1.1
-pip install kornia==0.6.12
-pip install imageio[ffmpeg]
-
-pip install PyMCubes
-pip install trimesh
-pip install ./submodules/simple-knn
+cd submodules/simple-knn
+cd simple-knn
+uv run setup.py install
 
 # install nvdiffrast=0.3.1
+cd submodules
 git clone https://github.com/NVlabs/nvdiffrast
-pip install ./nvdiffrast
+cd nvdiffrast
+uv run setup.py install
 
 # install knn-cuda
 git clone https://github.com/unlimblue/KNN_CUDA.git
@@ -89,6 +83,13 @@ pip install ./r3dg-rasterization
 ## 📦 Data preparation
 ####  NeRF Synthetic Dataset
 Download the NeRF synthetic dataset from [LINK](https://drive.usercontent.google.com/download?id=1OsiBs2udl32-1CqTXCitmov4NQCYdA9g&export=download&authuser=0&confirm=t&uuid=46ecabac-c9b3-4596-99a6-3e0e3a8e0db3&at=AN8xHor8chKwocs8-WQKDDy9qMwV:1751374191069) provided by [NeRF](https://github.com/bmild/nerf).
+
+```bash
+uv pip install gdown
+uv run gdown 1OsiBs2udl32-1CqTXCitmov4NQCYdA9g
+mkdir datasets
+unzip nerf_synthetic.zip -d datasets/
+```
 
 #### DTU Dataset
 For real-world DTU data, we adopt the [Relightable3DGaussian](https://github.com/NJU-3DV/Relightable3DGaussian) pre-processed DTU data, which can be downloaded [here](https://box.nju.edu.cn/f/d9858b670ab9480fb526/?dl=1).  
@@ -117,6 +118,12 @@ The training is divided into two stages: (1) extracting the mesh from 3DGS using
 Stage 1 is optional, as we will provide the pre-extracted mesh using different methods. The evaluation will be conducted once the Stage 2 training is complete. Please note that this evaluation is only for static evaluation.
 
 We provide our extracted mesh using different methods, which can be downloaded from this Google drive [link](https://drive.google.com/file/d/1nWOQcIqVn7CZNJEZikVDB_06Sg12Ww3k/view?usp=drive_link). Please unzip it into `./output`
+
+```bash
+uv pip install gdown
+uv run gdown 1nWOQcIqVn7CZNJEZikVDB_06Sg12Ww3k
+unzip output.zip
+```
 
 NeRF Synthetic dataset:
 ```

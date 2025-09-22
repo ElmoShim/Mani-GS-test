@@ -5,7 +5,7 @@ list="lego"
 root_dir="datasets/nerf_synthetic/"
 
 for i in $list; do
-python train.py \
+uv run train.py \
 -s ${root_dir}${i} \
 -t render \
 -m output/NeRF_Syn/${i}/3dgs \

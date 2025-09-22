@@ -5,3 +5,5 @@ datasets/
 submodules/nvdiffrast/
 submodules/simple-knn/build/
 submodules/**/*.egg-info/
+r3dg-rasterization/build
+r3dg-rasterization/**/*.egg-info/

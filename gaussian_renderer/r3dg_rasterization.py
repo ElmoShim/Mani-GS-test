@@ -3,9 +3,9 @@ from typing import NamedTuple
 import torch.nn as nn
 import torch
 from utils.system_utils import Timing
-
+from r3dg_rasterization import _C
 # try:
-#     from r3dg_rasterization import _C
+    
 # except Exception as e:
 #     from torch.utils.cpp_extension import load
 
