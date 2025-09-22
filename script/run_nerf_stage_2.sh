@@ -11,7 +11,7 @@ if [ "$i" = "materials" ]; then
 else
     HP=10
 fi
-python train.py --eval \
+uv run train.py --eval \
 -s ${root_dir}${i} \
 -t bind \
 -m output/NeRF_Syn/${i}/${exp_name} \
