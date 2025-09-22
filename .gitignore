@@ -1,0 +1,7 @@
+output/
+__pycache__/
+**/*/__pycache__/
+datasets/
+submodules/nvdiffrast/
+submodules/simple-knn/build/
+submodules/**/*.egg-info/
