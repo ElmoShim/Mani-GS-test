@@ -1,20 +1,14 @@
 #!/bin/bash
 
-list="lego"
 # list="chair drums ficus hotdog lego materials mic ship"
-root_dir="datasets/nerf_synthetic/"
-exp_name="3dgs-neus-best-mask-HP10-no-reg"
+source_dir="/mnt/DAS2/proj_3dgs/sugar/A11"
+output_dir="/mnt/DAS2/proj_3dgs/sugar/A11/maniGS"
 
-for i in $list; do
-if [ "$i" = "materials" ]; then
-    HP=100
-else
-    HP=10
-fi
+
 uv run train.py --eval \
--s ${root_dir}${i} \
+-s ${source_dir} \
 -t bind \
--m output/NeRF_Syn/${i}/${exp_name} \
+-m ${output_dir} \
 --HP 10 \
 --N_tri 3 \
 --iteration 20000 \
