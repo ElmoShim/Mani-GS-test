@@ -852,28 +852,19 @@ class GaussianModel:
         return l
 
     def save_ply(self, path):
-        mkdir_p(os.path.dirname(path))
+        # mkdir_p(os.path.dirname(path))
 
-        xyz = self._xyz.detach().cpu().numpy()
+        xyz = self.get_xyz.detach().cpu().numpy()
         # if self.use_offset:
         #     xyz = self._xyz.detach().cpu().numpy() + self.triangles_points.detach().cpu().numpy()
         normal = self._normal.detach().cpu().numpy()
         sh_dc = self._shs_dc.detach().transpose(1, 2).flatten(start_dim=1).contiguous().cpu().numpy()
         sh_rest = self._shs_rest.detach().transpose(1, 2).flatten(start_dim=1).contiguous().cpu().numpy()
         opacities = self._opacity.detach().cpu().numpy()
-        scale = self._scaling.detach().cpu().numpy()
-        rotation = self._rotation.detach().cpu().numpy()
+        scale = self.scaling_inverse_activation(self.get_scaling).detach().cpu().numpy()
+        rotation = self.get_rotation.detach().cpu().numpy()
         attributes_list = [xyz, normal, sh_dc, sh_rest, opacities, scale, rotation]
-        if self.use_pbr:
-            attributes_list.extend([
-                self._base_color.detach().cpu().numpy(),
-                self._roughness.detach().cpu().numpy(),
-                self._metallic.detach().cpu().numpy(),
-                self._incidents_dc.detach().transpose(1, 2).flatten(start_dim=1).contiguous().cpu().numpy(),
-                self._incidents_rest.detach().transpose(1, 2).flatten(start_dim=1).contiguous().cpu().numpy(),
-                self._visibility_dc.detach().transpose(1, 2).flatten(start_dim=1).contiguous().cpu().numpy(),
-                self._visibility_rest.detach().transpose(1, 2).flatten(start_dim=1).contiguous().cpu().numpy(),
-            ])
+
 
         dtype_full = [(attribute, 'f4') for attribute in self.construct_list_of_attributes()]
 

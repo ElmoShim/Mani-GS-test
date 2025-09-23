@@ -578,6 +578,10 @@ def eval_dynamic_render(scene, gaussians, render_fn, pipe, background, opt, pbr_
                     use_ckpt=True,
                     n_gaussians_per_surface_triangle=n_gaussians_per_surface_triangle
                 )
+            
+            gaussians.save_ply(f"save_test_{mesh_idx}.ply")
+            
+
             for CAM_IDX in CAM_IDX_list:
                 print(f"OBJ_Name: {mesh_name}, CAM_IDX: {CAM_IDX}")
                 viewpoint = test_cameras[CAM_IDX]
