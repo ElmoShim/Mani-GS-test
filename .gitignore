@@ -7,4 +7,5 @@ submodules/simple-knn/build/
 submodules/**/*.egg-info/
 r3dg-rasterization/build
 r3dg-rasterization/**/*.egg-info/
-r3dg-rasterization/third_party/
+r3dg-rasterization/third_party/glm
+*.zip

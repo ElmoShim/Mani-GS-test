@@ -75,7 +75,7 @@ uv run setup.py install
 
 # install relightable 3D Gaussian - GLM needed
 cd../../r3dg-rasterization
-git clone https://github.com/g-truc/glm.git
+git clone https://github.com/g-truc/glm.git third_party/glm
 uv run setup.py install
 ```
 
@@ -84,7 +84,6 @@ uv run setup.py install
 Download the NeRF synthetic dataset from [LINK](https://drive.usercontent.google.com/download?id=1OsiBs2udl32-1CqTXCitmov4NQCYdA9g&export=download&authuser=0&confirm=t&uuid=46ecabac-c9b3-4596-99a6-3e0e3a8e0db3&at=AN8xHor8chKwocs8-WQKDDy9qMwV:1751374191069) provided by [NeRF](https://github.com/bmild/nerf).
 
 ```bash
-uv pip install gdown
 uv run gdown 1OsiBs2udl32-1CqTXCitmov4NQCYdA9g
 mkdir datasets
 unzip nerf_synthetic.zip -d datasets/
@@ -119,7 +118,6 @@ Stage 1 is optional, as we will provide the pre-extracted mesh using different m
 We provide our extracted mesh using different methods, which can be downloaded from this Google drive [link](https://drive.google.com/file/d/1nWOQcIqVn7CZNJEZikVDB_06Sg12Ww3k/view?usp=drive_link). Please unzip it into `./output`
 
 ```bash
-uv pip install gdown
 uv run gdown 1nWOQcIqVn7CZNJEZikVDB_06Sg12Ww3k
 unzip output.zip
 ```
