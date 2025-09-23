@@ -27,5 +27,6 @@ if __name__ == "__main__":
         n_gaussians_per_surface_triangle=n_gaussians_per_surface_triangle
     )
 
-    # output_ply = args.
-    gaussians.save_ply(f"output.ply")
+    output_path = args.mesh.parent / f"{args.mesh.stem}_manigs.ply" 
+    print(output_path)
+    gaussians.save_ply(output_path)
