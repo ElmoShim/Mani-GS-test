@@ -1,0 +1,24 @@
+
+# list="lego"
+# # list="chair drums ficus hotdog lego materials mic ship"
+# root_dir="datasets/nerf_synthetic/"
+# exp_name="3dgs-neus-best-mask-HP10-no-reg"
+
+# for i in $list; do
+# if [ "$i" = "materials" ]; then
+#     HP=100
+# else
+#     HP=10
+# fi
+uv run train.py --eval `
+-s "datasets/nerf_synthetic/lego" `
+-t bind `
+-m "output/NeRF_Syn/lego/3dgs-neus-best-mask-HP10-no-reg" `
+--HP 10 `
+--N_tri 3 `
+--iteration 20000 `
+--lambda_mask_entropy 0.1 `
+--densification_interval 500 `
+--save_training_vis
+
+

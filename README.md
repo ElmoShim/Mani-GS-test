@@ -36,6 +36,7 @@ We introduce a Gaussian-Mesh binding strategy with self-adaption for 3DGS manipu
 
 ![Alt text](assets/teaser.gif)
 ## 📣 News
+- [25-9-22] Elmo forked 
 - [24-6-30] 🔥 Training and inference Code is released.
 - [24-5-29] 🔥 Mani-GS is released on [arXiv](https://arxiv.org/abs/2405.17811).
 
@@ -53,6 +54,7 @@ We introduce a Gaussian-Mesh binding strategy with self-adaption for 3DGS manipu
 
 
 ## 🛠️ Installation
+CUDA 12.4 `CUDA_HOME` should be set before install dependencies
 #### Clone this repo
 ```shell
 https://github.com/gaoxiangjun/Mani-GS.git
@@ -66,18 +68,15 @@ cd simple-knn
 uv run setup.py install
 
 # install nvdiffrast=0.3.1
-cd submodules
+cd ../
 git clone https://github.com/NVlabs/nvdiffrast
 cd nvdiffrast
 uv run setup.py install
 
-# install knn-cuda
-git clone https://github.com/unlimblue/KNN_CUDA.git
-cd KNN_CUDA
-make && make install
-
-# install relightable 3D Gaussian
-pip install ./r3dg-rasterization
+# install relightable 3D Gaussian - GLM needed
+cd../../r3dg-rasterization
+git clone https://github.com/g-truc/glm.git third_party/glm
+uv run setup.py install
 ```
 
 ## 📦 Data preparation
@@ -85,7 +84,6 @@ pip install ./r3dg-rasterization
 Download the NeRF synthetic dataset from [LINK](https://drive.usercontent.google.com/download?id=1OsiBs2udl32-1CqTXCitmov4NQCYdA9g&export=download&authuser=0&confirm=t&uuid=46ecabac-c9b3-4596-99a6-3e0e3a8e0db3&at=AN8xHor8chKwocs8-WQKDDy9qMwV:1751374191069) provided by [NeRF](https://github.com/bmild/nerf).
 
 ```bash
-uv pip install gdown
 uv run gdown 1OsiBs2udl32-1CqTXCitmov4NQCYdA9g
 mkdir datasets
 unzip nerf_synthetic.zip -d datasets/
@@ -120,7 +118,6 @@ Stage 1 is optional, as we will provide the pre-extracted mesh using different m
 We provide our extracted mesh using different methods, which can be downloaded from this Google drive [link](https://drive.google.com/file/d/1nWOQcIqVn7CZNJEZikVDB_06Sg12Ww3k/view?usp=drive_link). Please unzip it into `./output`
 
 ```bash
-uv pip install gdown
 uv run gdown 1nWOQcIqVn7CZNJEZikVDB_06Sg12Ww3k
 unzip output.zip
 ```
